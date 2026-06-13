@@ -1,0 +1,230 @@
+:root {
+  --primary-color: #800000;
+  --primary-hover: #5e0000;
+  --bg-color: #f0f2f5;
+  --chat-bg: #ffffff;
+  --text-main: #1c1e21;
+  --text-muted: #65676b;
+  --user-msg-bg: #800000;
+  --user-msg-text: #ffffff;
+  --model-msg-bg: #e4e6eb;
+  --model-msg-text: #050505;
+  --border-color: #e4e6eb;
+}
+
+body.dark-mode {
+  --bg-color: #18191a;
+  --chat-bg: #242526;
+  --text-main: #e4e6eb;
+  --text-muted: #b0b3b8;
+  --model-msg-bg: #3a3b3c;
+  --model-msg-text: #e4e6eb;
+  --border-color: #3e4042;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  height: 90vh;
+  background-color: var(--chat-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 20px;
+  background-color: var(--chat-bg);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.1);
+}
+
+.chat-header h1 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.chat-box {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--bg-color);
+}
+
+.message {
+  max-width: 75%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+}
+
+.message.user {
+  align-self: flex-end;
+  background-color: var(--user-msg-bg);
+  color: var(--user-msg-text);
+  border-bottom-right-radius: 4px;
+}
+
+.message.model {
+  align-self: flex-start;
+  background-color: var(--model-msg-bg);
+  color: var(--model-msg-text);
+  border-bottom-left-radius: 4px;
+}
+
+#chat-form {
+  display: flex;
+  padding: 16px;
+  background-color: var(--chat-bg);
+  gap: 12px;
+  border-top: 1px solid var(--border-color);
+}
+
+#user-input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  outline: none;
+  font-family: inherit;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  transition: border-color 0.2s ease;
+}
+
+#user-input:focus {
+  border-color: var(--primary-color);
+}
+
+#chat-form button {
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: white;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  font-family: inherit;
+}
+
+#chat-form button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Kustomisasi scrollbar untuk WebKit (Chrome, Safari, Edge) */
+.chat-box::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chat-box::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-box::-webkit-scrollbar-thumb {
+  background: #bcc0c4;
+  border-radius: 10px;
+}
+
+/* --- Gaya Elemen Markdown di Dalam Chat --- */
+.message p {
+  margin-bottom: 0.5rem;
+}
+.message p:last-child {
+  margin-bottom: 0;
+}
+.message pre {
+  background-color: #f8f9fa;
+  padding: 10px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 8px 0;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+body.dark-mode .message pre {
+  background-color: #2b2b2b;
+}
+.message code {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+body.dark-mode .message code {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+.message pre code {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+}
+.message ul, .message ol {
+  margin-left: 20px;
+  margin-bottom: 0.5rem;
+}
+
+/* --- Animasi Typing --- */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  align-items: center;
+}
+.typing-indicator span {
+  width: 8px;
+  height: 8px;
+  background-color: var(--text-muted);
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}
